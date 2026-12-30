@@ -4,7 +4,9 @@ An agent skill for building Three.js scenes with licensed Synty models and autho
 
 The most important lesson: matching bone names does **not** make two rigs' local rotations interchangeable. The included retargeting module addresses compatible anatomical rigs with different bind axes and ships with synthetic regression tests. Its documented original verification covers the Goblin War Camp / Goblin Locomotion rig pair; that is an implementation limit, not a recommended animation style.
 
-## Install in Codex
+## Install
+
+### Codex
 
 ```sh
 git clone https://github.com/doomL/synty-threejs.git
@@ -14,7 +16,18 @@ ln -s "$(pwd)/synty-threejs" ~/.codex/skills/synty-threejs
 
 If you use a custom Codex home, put the skill under its `skills` directory. Do not replace an existing installation without inspecting it. Start a new session if the current one has already loaded its skill catalog.
 
-Example invocation:
+### Claude Code
+
+```sh
+mkdir -p ~/.claude/skills
+ln -s "$(pwd)/synty-threejs" ~/.claude/skills/synty-threejs
+```
+
+Run it from the folder where you cloned the repository, then invoke the skill with `/synty-threejs`.
+
+### Example
+
+In Codex:
 
 ```text
 Use $synty-threejs to build a mobile third-person tech demo
